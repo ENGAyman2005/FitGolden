@@ -226,8 +226,9 @@ Audited staged files prior to commit:
 
 ### 9.3 Initial Commit & Push
 - **Initial Commit:** `chore: initialize FitGolden project`
-- **Initial Commit Hash:** *(Created upon push)*
-- **Target Remote & Branch:** `origin/main`
+- **Initial Commit Hash:** `96a596607c8a66121783090175425b7978e1ee12` (`96a5966`)
+- **Target Remote & Branch:** `origin/main` (`git@github.com:ENGAyman2005/FitGolden.git` / `https://github.com/ENGAyman2005/FitGolden.git`)
+- **Push Status:** Successfully pushed to `origin/main` on November 30, 2026.
 - **Force Push Used:** No (`git push -u origin main`).
 
 ---
