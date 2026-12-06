@@ -13,18 +13,18 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('name', 100);
+            $table->string('phone', 20)->unique('uq_users_phone');
+            $table->string('password', 255);
+            $table->enum('role', ['owner', 'coach', 'client']);
+            $table->enum('account_status', ['active', 'deactivated'])->default('active');
+            $table->boolean('must_change_password')->default(false);
             $table->rememberToken();
+            $table->timestamp('deactivated_at')->nullable();
+            $table->timestamp('password_changed_at')->nullable();
             $table->timestamps();
-        });
 
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            $table->index(['role', 'account_status'], 'idx_users_role_status');
         });
 
         Schema::create('sessions', function (Blueprint $table) {
@@ -42,8 +42,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('users');
     }
 };
